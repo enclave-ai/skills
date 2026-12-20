@@ -26,8 +26,8 @@ description: >-
    - Note that Enclave MCP credentials are scoped to one organization; if the user wants a different organization, tell them to switch organizations in Enclave and re-authenticate.
 
 2. **Guide missing integrations via browser links.**
-   - If source control (GitHub, GitLab, Azure DevOps), cloud accounts, or Slack are not connected—or show an unhealthy state—share the relevant browser setup links (from the tool output or `https://app.enclave.ai` under **Settings → Integrations**) and wait for the user to finish connecting them before proceeding.
-   - Re-check `enclave_account_read` (`action: "get"`) once the user confirms they connected an integration.
+   - If source control (GitHub, GitLab, Azure DevOps) is not connected or is unhealthy, share the browser setup link (from the tool output or `https://app.enclave.ai` under **Settings → Integrations**) and wait for the user to connect it, then re-check `enclave_account_read` (`action: "get"`).
+   - If optional integrations (cloud accounts, Slack, issue trackers) are missing or unhealthy, mention them and share their browser setup links, but do not block repository setup—proceed to step 3 once source control is connected.
 
 3. **Find the repository and offer to enable automatic PR reviews.**
    - Call `enclave_repository_read` with `action: "list"` (optionally filtered with `search` or `columns: ["full_name", "slug", "pr_reviews", "scan_supported"]`) and match the current workspace against `git remote get-url origin`.

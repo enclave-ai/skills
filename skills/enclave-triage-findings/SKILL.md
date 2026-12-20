@@ -24,11 +24,12 @@ description: >-
      - Filter with `severity` (`critical`, `high`, `medium`, `low`), `source` (`hunt`, `chat`, `pt`, `workflow`, `artifact`), or `query` (a file path or keyword) to scope to the current repository.
      - Follow `next_cursor` to page through additional results when needed.
 
-2. **Inspect each finding against the actual code.**
+2. **Inspect each finding against the matching repository.**
    - Call `enclave_finding_read` with `action: "get"` (`findingId`, or `findingIds` for batches of up to 10) to read full details.
+   - Confirm each finding belongs to the current workspace's repository (compare the finding's repository/metadata against `git remote get-url origin`, using `enclave_repository_read` if needed). If a finding belongs to another repository or ownership cannot be confirmed, skip judging it locally and flag it as out-of-workspace for the user—never dismiss a finding based on same-named paths in a different repository.
    - Open the referenced files in the workspace and verify the code path, deciding one of:
      - **Real (`verified`)**: the vulnerable code path exists and is reachable.
-     - **Already fixed (`resolved`)**: the code no longer exhibits the vulnerability (note the file/line or commit that addresses it).
+     - **Already fixed (`resolved`)**: the vulnerability is fixed on the repository's default/shipped branch (not merely in uncommitted or unmerged local edits; note the commit or file/line that addresses it).
      - **False positive / dismissed (`discarded`)**: the code is unreachable, input is already safely validated/sanitized, or the claim does not hold—cite the exact file and line that disproves it.
 
 3. **Present a triage table and ask for confirmation.**

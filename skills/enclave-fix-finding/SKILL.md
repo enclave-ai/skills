@@ -27,9 +27,10 @@ description: >-
    - Call `enclave_finding_read` with `action: "get"` and `findingId` (or `findingIds` for up to 10 findings).
    - Read the Summary, Impact, affected files, app link, and Proof of Concept (included for `verified` findings).
 
-3. **Verify the vulnerable code locally.**
+3. **Verify repository ownership and the vulnerable code locally.**
+   - Confirm the finding belongs to the current workspace's repository (match the finding's repository/metadata against `git remote get-url origin`, using `enclave_repository_read` if needed). If it belongs to a different repository or ownership is unclear, stop and tell the user rather than inspecting unrelated local files.
    - Open the referenced files in the workspace and confirm the vulnerable code path still exists.
-   - If it is already fixed on the current branch, report that clearly and skip to step 6.
+   - If it is already fixed on the repository's default branch, report that clearly and skip to step 6.
 
 4. **Patch the root cause.**
    - Make the smallest clean change that eliminates the root cause.
@@ -41,7 +42,8 @@ description: >-
 
 6. **Confirm before marking resolved.**
    - Summarize the root cause, the fix, and the test results.
-   - Ask for explicit user confirmation before calling `enclave_finding_manage` with `action: "set_status"`, `findingId`, `status: "resolved"`, and a concise `reason` describing the fix. Status changes are recorded in the organization's Enclave activity and audit log.
+   - Note whether the fix is only in the local working tree/branch or already merged to the default branch. If it has not been merged/shipped yet, recommend marking it `resolved` after the PR merges (or ask for explicit confirmation if the user still wants to close it now).
+   - Only after explicit user confirmation, call `enclave_finding_manage` with `action: "set_status"`, `findingId`, `status: "resolved"`, and a concise `reason` describing the fix. Status changes are recorded in the organization's Enclave activity and audit log.
 
 ## Safety
 
