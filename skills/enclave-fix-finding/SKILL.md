@@ -30,7 +30,7 @@ description: >-
 3. **Verify repository ownership and the vulnerable code locally.**
    - Confirm the finding belongs to the current workspace's repository (match the finding's repository/metadata against `git remote get-url origin`, using `enclave_repository_read` if needed). If it belongs to a different repository or ownership is unclear, stop and tell the user rather than inspecting unrelated local files.
    - Open the referenced files in the workspace and confirm the vulnerable code path still exists.
-   - If it is already fixed on the repository's default branch, report that clearly and skip to step 6.
+   - If it is already fixed in the current checkout, skip patching and go to step 6 (noting whether the fix is already on the default branch or only on an unmerged branch).
 
 4. **Patch the root cause.**
    - Make the smallest clean change that eliminates the root cause.
