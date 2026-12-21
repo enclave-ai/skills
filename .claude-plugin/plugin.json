@@ -1,0 +1,28 @@
+{
+  "name": "enclave",
+  "description": "Enclave security skills and MCP server — onboard repositories, summarize security posture, check PR security scans, and triage or fix verified vulnerabilities.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Enclave",
+    "email": "support@enclave.ai",
+    "url": "https://enclave.ai"
+  },
+  "homepage": "https://enclave.ai",
+  "repository": "https://github.com/enclave-ai/skills",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "enclave",
+    "mcp",
+    "appsec",
+    "vulnerabilities",
+    "pr-review"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "enclave": {
+      "type": "http",
+      "url": "https://mcp.enclave.ai/"
+    }
+  }
+}

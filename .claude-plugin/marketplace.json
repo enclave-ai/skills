@@ -1,0 +1,25 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "enclave-skills",
+  "description": "Open, portable Agent Skills and MCP integration by Enclave",
+  "owner": {
+    "name": "Enclave",
+    "email": "support@enclave.ai"
+  },
+  "plugins": [
+    {
+      "name": "enclave",
+      "description": "Enclave security skills and MCP server — onboard repositories, summarize security posture, check PR security scans, and triage or fix verified vulnerabilities.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Enclave",
+        "email": "support@enclave.ai"
+      },
+      "homepage": "https://enclave.ai",
+      "repository": "https://github.com/enclave-ai/skills",
+      "license": "MIT",
+      "source": "./",
+      "category": "security"
+    }
+  ]
+}
